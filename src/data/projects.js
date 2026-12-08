@@ -39,7 +39,7 @@ export const STATUS = {
 // in the client's order
 export const PROJECTS = [
   { id: "jp-connect", name: "JP Connect", area: "Mira Road", status: "ongoing", image: jpConnect, lngLat: [72.885713, 19.282896] },
-  { id: "icons-71", name: "Icons 71", area: "Chembur", status: "ongoing", image: icons71, lngLat: [72.9127637775646, 19.05015119280409] },
+  { id: "icons-71", name: "Icons 71", area: "Chembur", status: "ongoing", image: icons71, lngLat: [72.88788126799915, 19.05973936718114] },
   { id: "matunga-origins", name: "Codename Matunga Origins", area: "Matunga", status: "ongoing", image: matungaOrigins, lngLat: [72.852761, 19.031491] },
   { id: "the-palace", name: "The Palace", area: "Mira Road", status: "ongoing", image: thePalace, lngLat: [72.8875360, 19.2792636] },
   { id: "starlife", name: "Codename StarLife", area: "Mira Road", status: "ongoing", image: starLife, lngLat: [72.886434, 19.280054] },
@@ -48,13 +48,13 @@ export const PROJECTS = [
   { id: "jp-parkway", name: "JP Parkway", area: "Andheri", status: "ongoing", image: parkway, lngLat: [72.85817894402817, 19.13512998501199] },
 
   { id: "north-barcelona", name: "North Barcelona", area: "Mira Road", status: "delivered", image: northBarcelona, lngLat: [72.886370, 19.284069] },
-  { id: "north-alexa", name: "North Alexa", area: "Mira Road", status: "delivered", image: northAlexa, lngLat: [72.886230, 19.282859] },
+  { id: "north-alexa", name: "North Alexa", area: "Mira Road", status: "delivered", image: northAlexa, lngLat: [72.885284, 19.281592] },
   { id: "north-aviva", name: "North Aviva", area: "Mira Road", status: "delivered", image: northAviva, lngLat: [72.885171, 19.280928] },
   { id: "north-imperia", name: "North Imperia", area: "Mira Road", status: "delivered", image: northImperia, lngLat: [72.883438, 19.279896] },
   { id: "jp-eminence", name: "JP Eminence", area: "Andheri West", status: "delivered", image: jpEminence, lngLat: [72.8382248976406, 19.12668555010279] },
   { id: "north-euphoria", name: "North Euphoria", area: "Mira Road", status: "delivered", image: euphoria, lngLat: [72.8878655227819,19.28039627166924, ] },
   { id: "north-elara", name: "North Elara", area: "Mira Road", status: "delivered", image: elara, lngLat: [ 72.88790049024803,19.282291120947217,] },
-  { id: "north-atria", name: "North Atria", area: "Mira Road", status: "delivered", image: atria, lngLat: [72.886807, 19.28198] },
+  { id: "north-atria", name: "North Atria", area: "Mira Road", status: "delivered", image: atria, lngLat: [72.887726, 19.283080] },
   { id: "north-estella", name: "North Estella", area: "Mira Road", status: "delivered", image: estella, lngLat: [72.887022, 19.282250] },
   { id: "north-celeste", name: "North Celeste", area: "Mira Road", status: "delivered", image: celeste, lngLat: [72.884407, 19.281661] },
   { id: "jp-decks", name: "JP Decks", area: "Goregaon", status: "delivered", image: jpDecks, lngLat: [72.862, 19.166] },

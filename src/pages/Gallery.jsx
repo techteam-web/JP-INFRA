@@ -104,6 +104,17 @@ export default function Gallery({ onBack }) {
 
           <ImageCaption id={GALLERY_IMAGES[index].id}  name={GALLERY_IMAGES[index].name} />
 
+          {/* The slide's disclaimer ("Actual Image (Digitally Enhanced)"), read bottom to top
+              down its right edge, below the next arrow and above the Brainwing mark */}
+          {GALLERY_IMAGES[index].note && (
+            <span
+              key={GALLERY_IMAGES[index].id}
+              className="jp-caption-in pointer-events-none absolute bottom-[clamp(84px,14vh,150px)] right-1.5 z-10 rotate-180 whitespace-nowrap text-[9px] font-medium tracking-[0.12em] text-white/85 [text-shadow:0_1px_6px_rgba(0,0,0,0.65)] [writing-mode:vertical-rl] sm:right-2.5 sm:text-[10px] 3xl:text-xs short:bottom-16 short:text-[8px]"
+            >
+              {GALLERY_IMAGES[index].note}
+            </span>
+          )}
+
           {/* Counter */}
           <div
             data-anim

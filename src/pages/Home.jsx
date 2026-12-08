@@ -45,6 +45,10 @@ export default function Home({ animate = false, onNavigate }) {
           fetchPriority="high"
           className="animate-kenburns h-full w-full object-cover"
         />
+        {/* the render's disclaimer, read bottom to top up the left edge, above the nav bar */}
+        <span className="pointer-events-none absolute bottom-[clamp(96px,16vh,180px)] left-1.5 z-10 rotate-180 whitespace-nowrap text-[9px] font-medium tracking-[0.12em] text-white/85 [text-shadow:0_1px_6px_rgba(0,0,0,0.65)] [writing-mode:vertical-rl] sm:left-2.5 sm:text-[10px] 3xl:text-xs short:bottom-16 short:text-[8px]">
+          Artist&apos;s Impression
+        </span>
         {/* subtle top scrim so the logo stays legible over bright sky */}
         <div
           className="absolute inset-x-0 top-0 h-40"

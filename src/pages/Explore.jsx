@@ -106,7 +106,10 @@ export default function Explore({
   );
 
   const goRelative = (delta) => {
-    const next = (activeIndex + delta + NAV_ITEMS.length) % NAV_ITEMS.length;
+    // step past any tab that's turned off for now (navItems.js)
+    let next = activeIndex;
+    do next = (next + delta + NAV_ITEMS.length) % NAV_ITEMS.length;
+    while (NAV_ITEMS[next].disabled && next !== activeIndex);
     setActive(NAV_ITEMS[next].label);
   };
 
@@ -170,9 +173,11 @@ export default function Explore({
               key={item.n}
               type="button"
               data-button-name={item.trackingName}
+              disabled={item.disabled}
+              title={item.disabled ? "Coming soon" : undefined}
               onClick={() => handleSelect(item.label)}
               style={{ "--btn-fill-color": "rgba(255,255,255,0.08)" }}
-              className="btn-fill group flex items-center gap-3 rounded-lg px-3 py-1.5"
+              className="btn-fill group flex items-center gap-3 rounded-lg px-3 py-1.5 disabled:pointer-events-none disabled:opacity-35"
             >
               <span
                 className={`text-xs font-bold tracking-widest transition-colors duration-300 ${

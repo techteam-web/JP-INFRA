@@ -98,6 +98,8 @@ export default function MobileNav({ onSelect }) {
                   <button
                     type="button"
                     data-button-name={item.trackingName}
+                    disabled={item.disabled}
+                    aria-label={item.disabled ? `${item.label} (coming soon)` : undefined}
                     onClick={() => {
                       // the click sounds first, then the sheet closes and the page moves
                       playClick();
@@ -107,7 +109,7 @@ export default function MobileNav({ onSelect }) {
                         onSelect?.(item.label);
                       }, CLICK_BREATH);
                     }}
-                    className="group flex w-full items-baseline gap-4 py-3.5 text-left active:opacity-70 short:py-2"
+                    className="group flex w-full items-baseline gap-4 py-3.5 text-left active:opacity-70 disabled:pointer-events-none disabled:opacity-35 short:py-2"
                   >
                     <span className="w-6 text-xs font-bold tracking-widest text-red-600">{item.n}</span>
                     <span className="font-display text-[2.1rem] uppercase leading-none text-white transition-colors duration-300 group-hover:text-red-500 sm:text-5xl short:text-[1.6rem]">

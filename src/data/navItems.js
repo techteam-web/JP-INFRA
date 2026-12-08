@@ -8,7 +8,9 @@ export const NAV_ITEMS = [
   { n: "02", label: "About Us", trackingName: "About Us" },
   { n: "03", label: "Gallery", trackingName: "Gallery" },
   { n: "04", label: "Amenities", trackingName: "Amenities" },
-  { n: "05", label: "Floor Plans", trackingName: "Floor Plans" },
+  // turned off for now, at the client's request: shown greyed out and not clickable in every
+  // menu. Delete `disabled` to turn it back on.
+  { n: "05", label: "Floor Plans", trackingName: "Floor Plans", disabled: true },
   { n: "06", label: "Location", trackingName: "Location" },
   { n: "07", label: "Contact", trackingName: "Contact" },
 ];

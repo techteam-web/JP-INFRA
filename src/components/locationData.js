@@ -36,7 +36,8 @@ export const BANDS = [
       { name: 'Delhi Darbar Inn', category: 'Restaurant', lngLat: [72.89148550651977,19.27889346150624] },
    
       { name: 'Sai Palace Hotel & Garden Restaurant', category: 'Restaurant', lngLat: [ 72.8897607374267,19.276599070746002] },
-      { name: 'Miragaon Metro Station', category: 'Metro Station', lngLat: [72.880420, 19.269850] },
+      // the station on Metro Line 9's elevated line, as OpenStreetMap places it
+      { name: 'Miragaon Metro Station', category: 'Metro Station', lngLat: [72.8806976, 19.2710068] },
     ],
   },
   {

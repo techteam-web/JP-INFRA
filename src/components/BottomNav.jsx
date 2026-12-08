@@ -54,15 +54,18 @@ export default function BottomNav({ onSelect }) {
             {i > 0 && <span aria-hidden="true" className="mx-0.5 h-4 w-px bg-white/15 3xl:h-5" />}
             <button
               type="button"
-              aria-label={text}
+              aria-label={item.disabled ? `${text} (coming soon)` : text}
               data-button-name={item.trackingName}
+              disabled={item.disabled}
+              title={item.disabled ? "Coming soon" : undefined}
               onClick={() => {
                 // the click sounds first, then the page moves a beat later
                 playClick();
                 trackButtonClick(item.label);
                 setTimeout(() => onSelect?.(item.label), CLICK_BREATH);
               }}
-              className="group relative flex items-center gap-2.5 overflow-hidden rounded-xl px-4 py-3.5 text-white/75 outline-none transition-transform duration-300 active:scale-95 xl:gap-3 xl:px-5 3xl:px-7 3xl:py-4.5 4xl:px-8 4xl:py-5"
+              // a tab turned off for now (navItems.js) is greyed out, with no hover and no click
+              className="group relative flex items-center gap-2.5 overflow-hidden rounded-xl px-4 py-3.5 text-white/75 outline-none transition-transform duration-300 active:scale-95 disabled:pointer-events-none disabled:opacity-35 xl:gap-3 xl:px-5 3xl:px-7 3xl:py-4.5 4xl:px-8 4xl:py-5"
             >
               {/* soft red glow rising from the bottom edge */}
               <span

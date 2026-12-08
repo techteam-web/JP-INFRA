@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger)
 // Drawn to a canvas instead of seeking a <video>, which lagged. Portrait screens get a
 // 1080×1080 centre crop: same sharpness, lighter, since they only show the middle anyway.
 // Keep this in step with the count that script prints.
-const FRAME_COUNT = 212
+const FRAME_COUNT = 181
 const FRAME_SET =
   typeof window !== 'undefined' && window.matchMedia('(max-aspect-ratio: 1/1)').matches ? 'portrait' : 'wide'
 const frameSrc = (i) => `/frames/${FRAME_SET}/${String(i).padStart(3, '0')}.webp`
@@ -31,13 +31,15 @@ const CUT = VIDEO_END
 const TOTAL = CUT + 0.4 // a short tail so the hand-off fires before the scroll runs out
 const CLEAR_FROM = CUT - 1.4 // chrome and grading fade out from here to the last frame
 
-// Captions are timed to the footage (timeline units, 10 = end of clip):
-// clouds (0–2.5) → city (2.5–6.2) → tower crown (6.2–7.5) → full tower (7.5–8.7) → street.
-// Read together, the two make one line: "Every great story / deserves a grand finale". A
+// Captions are timed to the footage — Aerial_Final.mp4 as scripts/build-frames.mjs cuts it,
+// without the grey haze inside the cloud bank (timeline units, 10 = end of clip):
+// clouds → the clear city (2.2–4.2) → the tower's crowns rise (4.5–6.5) → full tower → street.
+// Read together, the two make one line: "Every great story / deserves a grand finale": the
+// first over the city, gone before the tower appears; the second as the tower rises. A
 // chapter can carry a small `eyebrow` label above its title; these two don't.
 const CHAPTERS = [
-  { n: '01', title: 'Every\ngreat story', at: 2.6, until: 5.8 },
-  { n: '02', title: 'Deserves\na grand finale', at: 6.4, until: 8.5 },
+  { n: '01', title: 'Every\ngreat story', at: 2.2, until: 3.8 },
+  { n: '02', title: 'Deserves\na grand finale', at: 4.8, until: 8.4 },
 ]
 const LAST_FRAME = Math.round((CUT / VIDEO_END) * (FRAME_COUNT - 1))
 // Enter opens the intro once this many leading frames are in (the opening scroll:
