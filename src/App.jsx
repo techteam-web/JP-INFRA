@@ -1,5 +1,7 @@
 import { Suspense, lazy, startTransition, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import gsap from "gsap";
+import { NAV_ITEMS } from "./data/navItems";
 import CinematicIntro from "./components/CinematicIntro";
 import BrandCurtain from "./components/BrandCurtain";
 import Home from "./pages/Home";
@@ -28,8 +30,7 @@ const FloorPlans = lazy(loadFloorPlans);
 const Amenities = lazy(loadAmenities);
 const Location = lazy(loadLocation);
 
-// One distinct GA4 page identity per screen — this app has no URL routing,
-// so without this every screen would be reported as the same "/" page.
+// Every screen's own address (the URL follows the screen, see App) and its GA4 page identity.
 const SCREEN_META = {
   home: { title: "Home", path: "/" },
   explore: { title: "Explore", path: "/explore" },
@@ -53,13 +54,46 @@ const SECTION_SCREENS = {
   Contact: "contact",
 };
 
+// Address → screen. A section whose tab is turned off for now (navItems.js), or an address
+// the site doesn't have, opens Home instead.
+const SCREEN_BY_PATH = Object.fromEntries(Object.entries(SCREEN_META).map(([s, m]) => [m.path, s]));
+const OFF = new Set(NAV_ITEMS.filter((i) => i.disabled).map((i) => SECTION_SCREENS[i.label]));
+const screenAt = (pathname) => {
+  const s = SCREEN_BY_PATH[pathname.replace(/\/+$/, "") || "/"];
+  return s && !OFF.has(s) ? s : "home";
+};
+
+// Whether the intro has already played in this tab, so a refresh on Home doesn't run it again
+const INTRO_SEEN = "jp-intro-seen";
+const introSeen = () => {
+  try {
+    return sessionStorage.getItem(INTRO_SEEN) === "1";
+  } catch {
+    return false;
+  }
+};
+
 function App() {
-  const [screen, setScreen] = useState("home");
+  const location = useLocation();
+  const navigate = useNavigate();
+  // The screen comes from the address, so a refresh or a shared link opens on that section
+  const [screen, setScreen] = useState(() => screenAt(location.pathname));
   // Logo preloader → scroll-driven intro → Home. "playing": only the
   // intro is shown; "leaving": Home dissolves in over the intro's last
   // frame; "done": the intro is unmounted and the screens below run exactly
-  // as before.
-  const [intro, setIntro] = useState("playing");
+  // as before. Arriving on a section's own address — or refreshing Home once the intro
+  // has played in this tab — opens straight on the screen, without the intro.
+  const [intro, setIntro] = useState(() =>
+    screenAt(location.pathname) !== "home" || introSeen() ? "done" : "playing"
+  );
+  useEffect(() => {
+    if (intro !== "done") return;
+    try {
+      sessionStorage.setItem(INTRO_SEEN, "1");
+    } catch {
+      // storage may be unavailable (private mode): the intro just plays again next time
+    }
+  }, [intro]);
   const isFirstRender = useRef(true);
   const appRef = useRef(null);
 
@@ -109,8 +143,8 @@ function App() {
   }, [screen]);
 
   // Section pages go back to whichever screen opened them: Home's navbar or
-  // Explore.
-  const [returnTo, setReturnTo] = useState("explore");
+  // Explore (or Home, when the page was opened straight from its address).
+  const [returnTo, setReturnTo] = useState("home");
   // Every section change plays the brand curtain (BrandCurtain): it covers the screen,
   // the screen is swapped behind it (inside a transition, so a page still loading keeps
   // the curtain closed rather than showing a blank frame), then it reveals. Clicks made
@@ -126,6 +160,26 @@ function App() {
   };
   const fromExplore = openFrom("explore");
   const goBack = () => show(returnTo);
+
+  // The address follows the screen: each change adds a history entry (the first sets the
+  // address in place — an unknown or switched-off one becomes the screen actually shown) …
+  const addressed = useRef(false);
+  useEffect(() => {
+    const path = SCREEN_META[screen].path;
+    if (location.pathname !== path) navigate(path, { replace: !addressed.current });
+    addressed.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the screen changes
+  }, [screen]);
+  // … and the browser's Back / Forward move between screens, behind the same curtain
+  const showRef = useRef(show);
+  useEffect(() => {
+    showRef.current = show;
+  });
+  useEffect(() => {
+    const onPop = () => showRef.current(screenAt(window.location.pathname));
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   // Once Home is up, quietly fetch every page and its opening photo while the
   // visitor looks around, so each section opens straight away.
